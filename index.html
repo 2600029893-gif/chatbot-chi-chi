@@ -1,4 +1,141 @@
-background: var(--primary-hover);
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot ChiChi - Bánh Ngọt Ít Calo</title>
+  <style>
+    :root {
+      --bg: #fdf6f0;
+      --card: #ffffff;
+      --primary: #c96a5b;
+      --primary-hover: #ad5547;
+      --text: #2d2320;
+      --border: #eddcd4;
+      --bot-bg: #f8ece6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .chat-widget {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(45, 35, 32, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 580px;
+    }
+
+    .chat-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.bot {
+      background: var(--bot-bg);
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      background: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 14px 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .chip:hover {
+      background: #fdf0ea;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 8px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--primary);
+    }
+
+    .chat-input-area button {
+      padding: 10px 16px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }background: var(--primary-hover);
     }
   </style>
 </head>
@@ -28,4 +165,84 @@ background: var(--primary-hover);
     // Bảng kịch bản: [từ khóa | câu trả lời] (7 dòng)
     const KNOWLEDGE_TABLE = [
       { keywords: ["calo", "kcal", "giam can", "eat clean", "diet"], answer: "Bánh tại ChiChi được tối ưu lượng calo (thường khoảng 120–260 kcal/phần tùy loại), dùng đường ăn kiêng và nguyên liệu ít béo." },
-      { keywords: ["
+      { keywords: ["menu", "loai banh", "banh nao", "san pham"], answer: "ChiChi có tiramisu yến mạch, bánh mousse trái cây ít đường, cheesecake sữa chua Hy Lạp và cookie nguyên cám." },
+      { keywords: ["gia", "bao nhieu", "bang gia", "tien"], answer: "Giá bánh dao động khoảng 35.000đ – 79.000đ/phần, combo hộp quà sẽ có mức giá ưu đãi riêng." },
+      { keywords: ["duong", "tieu duong", "gluten", "di ung", "sua"], answer: "Nhiều mẫu bánh không dùng đường tinh luyện; nếu bạn dị ứng sữa, trứng hoặc hạt, hãy nhắn trước để ChiChi tư vấn mẫu phù hợp." },
+      { keywords: ["dat banh", "order", "giao hang", "ship"], answer: "Bạn có thể đặt trước để bánh luôn tươi mới; ChiChi giao hỏa tốc nội thành và khuyên dùng/bảo quản lạnh theo hướng dẫn trên hộp." },
+      { keywords: ["bao quan", "han su dung", "tu lanh", "de duoc bao lau"], answer: "Bánh ít calo nên bảo quản ngăn mát (2–5°C) và dùng ngon nhất trong 2–3 ngày kể từ lúc nhận." },
+      { keywords: ["gio mo cua", "dia chi", "lien he", "cskh"], answer: "ChiChi hỗ trợ tư vấn và nhận đơn trong khung giờ 8:30 – 21:00 mỗi ngày; bạn có thể xem địa chỉ và kênh liên hệ ngay trên trang." }
+    ];
+
+    const SUGGESTIONS = [
+      "Bánh bao nhiêu calo?",
+      "Menu có những loại bánh nào?",
+      "Giá bánh khoảng bao nhiêu?",
+      "Đặt bánh và giao hàng thế nào?"
+    ];
+
+    const messagesEl = document.getElementById("messages");
+    const suggestionsEl = document.getElementById("suggestions");
+    const formEl = document.getElementById("chatForm");
+    const inputEl = document.getElementById("userInput");
+
+    function normalizeVi(text) {
+      return text
+        .toLowerCase()
+        .normalize("NFD").replace(/đ/g, "d")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function findAnswer(question) {
+      const normQ = normalizeVi(question);
+      if (!normQ) return "Mình không có thông tin này.";
+
+      for (const row of KNOWLEDGE_TABLE) {
+        if (row.keywords.some((kw) => normQ.includes(normalizeVi(kw)))) {
+          return row.answer;
+        }
+      }
+      return "Mình không có thông tin này.";
+    }
+
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function renderSuggestions() {
+      SUGGESTIONS.slice(0, 4).forEach((text) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = text;
+        btn.addEventListener("click", () => handleSend(text));
+        suggestionsEl.appendChild(btn);
+      });
+    }
+
+    function handleSend(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      appendMessage(trimmed, "user");
+      appendMessage(findAnswer(trimmed), "bot");
+    }
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleSend(inputEl.value);
+      inputEl.value = "";
+      inputEl.focus();
+    });
+
+    renderSuggestions();
+  </script>
+</body>
+</html>
+        .replace(/[\u0300-\u036f]/g, "")
+
+    .chat-input-area button:hover {
