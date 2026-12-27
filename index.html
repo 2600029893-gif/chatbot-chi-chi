@@ -1,0 +1,31 @@
+background: var(--primary-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-widget">
+    <div class="chat-header">ChiChi Bakery — Bánh Ngọt Ít Calo</div>
+
+    <div id="messages" class="chat-messages">
+      <div class="msg bot">Xin chào! Mình có thể hỗ trợ gì cho bạn về bánh ngọt ít calo ChiChi?</div>
+    </div>
+
+    <div id="suggestions" class="suggestions"></div>
+
+    <form id="chatForm" class="chat-input-area">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Nhập câu hỏi của bạn..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Gửi</button>
+    </form>
+  </div>
+
+  <script>
+    // Bảng kịch bản: [từ khóa | câu trả lời] (7 dòng)
+    const KNOWLEDGE_TABLE = [
+      { keywords: ["calo", "kcal", "giam can", "eat clean", "diet"], answer: "Bánh tại ChiChi được tối ưu lượng calo (thường khoảng 120–260 kcal/phần tùy loại), dùng đường ăn kiêng và nguyên liệu ít béo." },
+      { keywords: ["
